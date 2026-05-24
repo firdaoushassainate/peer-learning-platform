@@ -13,7 +13,10 @@ class MatiereController extends Controller
     public function index(Request $request)
     {
         $matieres = Matiere::when($request->filiere, function ($query) use ($request) {
-                return $query->filiere($request->filiere);
+                return $query->where('filiere', $request->filiere);
+            })
+            ->when($request->annee, function ($query) use ($request) {
+                return $query->where('annee', $request->annee);
             })
             ->paginate(10);
 

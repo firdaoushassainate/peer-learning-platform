@@ -1,11 +1,12 @@
-<nav x-data="{ open: false }" class="bg-white border-b border-gray-100">
+<nav x-data="{ open: false }" style="background: #f3f0ef; border-bottom: 1px solid #e0dbd8;"
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}" class="font-bold text-red-800 text-lg">
+                    <a href="{{ route('dashboard') }}" class="font-bold text-red-800 text-lg" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+                        <svg style="width:20px; height:20px;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
                         ENSIAS
                     </a>
                 </div>
@@ -24,19 +25,6 @@
                         </x-nav-link>
                         <x-nav-link :href="route('admin.demandes.index')" :active="request()->routeIs('admin.demandes.*')">
                             Demandes
-                        </x-nav-link>
-                    @else
-                        <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                            Dashboard
-                        </x-nav-link>
-                        <x-nav-link :href="route('matieres.index')" :active="request()->routeIs('matieres.*')">
-                            Matières
-                        </x-nav-link>
-                        <x-nav-link :href="route('seances.index')" :active="request()->routeIs('seances.*')">
-                            Séances
-                        </x-nav-link>
-                        <x-nav-link :href="route('demandes.index')" :active="request()->routeIs('demandes.*')">
-                            Mes Demandes
                         </x-nav-link>
                     @endif
                 </div>

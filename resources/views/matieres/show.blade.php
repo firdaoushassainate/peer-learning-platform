@@ -7,7 +7,6 @@
 
         <!-- Infos matière -->
         <div class="bg-white rounded-lg shadow p-6 mb-8">
-            <p class="text-gray-600">{{ $matiere->description }}</p>
             <p class="text-sm text-gray-400 mt-2">Filière : {{ $matiere->filiere }} | Année : {{ $matiere->annee }}</p>
 
             <a href="{{ route('demandes.create') }}?matiere={{ $matiere->id }}"

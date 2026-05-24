@@ -13,7 +13,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8">
 
             <div class="bg-white rounded-2xl shadow-sm p-6 flex items-center gap-5" style="border-top: 4px solid #7d1426;">
-                <div class="rounded-xl flex items-center justify-center text-3xl" style="background:#fce7e7; width:60px; height:60px; min-width:60px;">📅</div>
+                <div class="rounded-xl flex items-center justify-center" style="background:#fce7e7; width:60px; height:60px; min-width:60px;"></div>
                 <div class="flex-1">
                     <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-1">Séances actives</p>
                     <p class="text-4xl font-extrabold text-gray-800">{{ $stats['seances_actives'] }}</p>
@@ -23,7 +23,7 @@
             </div>
 
             <div class="bg-white rounded-2xl shadow-sm p-6 flex items-center gap-5" style="border-top: 4px solid #92400e;">
-                <div class="rounded-xl flex items-center justify-center text-3xl" style="background:#fef3c7; width:60px; height:60px; min-width:60px;">📩</div>
+                <div class="rounded-xl flex items-center justify-center" style="background:#fef3c7; width:60px; height:60px; min-width:60px;"></div>
                 <div class="flex-1">
                     <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-1">Demandes en attente</p>
                     <p class="text-4xl font-extrabold text-gray-800">{{ $stats['demandes'] }}</p>
@@ -40,10 +40,10 @@
 
             @php
                 $quickLinks = [
-                    ['href' => route('admin.matieres.index'),     'icon' => '📚', 'label' => 'Matières',     'sub' => 'Ajouter, modifier, supprimer', 'color' => '#dbeafe', 'border' => '#3b82f6'],
-                    ['href' => route('admin.seances.index'),      'icon' => '📅', 'label' => 'Séances',      'sub' => 'Valider, refuser, supprimer',  'color' => '#fce7e7', 'border' => '#7d1426'],
-                    ['href' => route('admin.demandes.index'),     'icon' => '📩', 'label' => 'Demandes',     'sub' => 'Accepter ou refuser',          'color' => '#fef9c3', 'border' => '#ca8a04'],
-                    ['href' => route('admin.liens-videos.index'), 'icon' => '🎥', 'label' => 'Liens Vidéos', 'sub' => 'Ajouter ou supprimer',         'color' => '#f3e8ff', 'border' => '#9333ea'],
+                    ['href' => route('admin.matieres.index'),     'label' => 'Matières',     'sub' => 'Ajouter, modifier, supprimer', 'color' => '#dbeafe', 'border' => '#3b82f6'],
+                    ['href' => route('admin.seances.index'),      'label' => 'Séances',      'sub' => 'Valider, refuser, supprimer',  'color' => '#fce7e7', 'border' => '#7d1426'],
+                    ['href' => route('admin.demandes.index'),     'label' => 'Demandes',     'sub' => 'Accepter ou refuser',          'color' => '#fef9c3', 'border' => '#ca8a04'],
+                    ['href' => route('admin.liens-videos.index'), 'label' => 'Liens Vidéos', 'sub' => 'Ajouter ou supprimer',         'color' => '#f3e8ff', 'border' => '#9333ea'],
                 ];
             @endphp
 
@@ -53,9 +53,8 @@
                style="border: 2px solid transparent;"
                onmouseover="this.style.borderColor='{{ $link['border'] }}'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.08)';"
                onmouseout="this.style.borderColor='transparent'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
-                <div class="rounded-xl flex items-center justify-center text-3xl flex-shrink-0"
+                <div class="rounded-xl flex items-center justify-center flex-shrink-0"
                      style="background:{{ $link['color'] }}; width:56px; height:56px;">
-                    {{ $link['icon'] }}
                 </div>
                 <div>
                     <p class="text-base font-bold text-gray-800">{{ $link['label'] }}</p>
@@ -80,8 +79,8 @@
             <div class="flex flex-col gap-3">
                 @forelse($recentSeances as $seance)
                 <div class="flex items-start gap-3">
-                    <div class="rounded-lg flex items-center justify-center text-lg flex-shrink-0"
-                         style="background:#fce7e7; width:38px; height:38px;">📅</div>
+                    <div class="rounded-lg flex items-center justify-center flex-shrink-0"
+                         style="background:#fce7e7; width:38px; height:38px;"></div>
                     <div class="min-w-0">
                         <p class="text-sm font-semibold text-gray-700 truncate">{{ $seance->titre }}</p>
                         <p class="text-xs text-gray-400 truncate">{{ $seance->matiere->nom_matiere }} · {{ $seance->user->name }}</p>
@@ -106,8 +105,8 @@
             <div class="flex flex-col gap-3">
                 @forelse($recentDemandes as $demande)
                 <div class="flex items-start gap-3">
-                    <div class="rounded-lg flex items-center justify-center text-lg flex-shrink-0"
-                         style="background:#fef9c3; width:38px; height:38px;">📩</div>
+                    <div class="rounded-lg flex items-center justify-center flex-shrink-0"
+                         style="background:#fef9c3; width:38px; height:38px;"></div>
                     <div class="min-w-0">
                         <p class="text-sm font-semibold text-gray-700 truncate">{{ $demande->sujet }}</p>
                         <p class="text-xs text-gray-400 truncate">{{ $demande->user->name }}</p>
@@ -128,19 +127,19 @@
             <h3 class="font-bold text-gray-700 text-sm uppercase tracking-widest mb-4">Aperçu général</h3>
             <div class="flex flex-col gap-3">
                 <div class="flex justify-between items-center">
-                    <span class="text-sm text-gray-500">👨‍🎓 Étudiants</span>
+                    <span class="text-sm text-gray-500">Étudiants</span>
                     <span class="font-bold text-gray-800">{{ $stats['etudiants'] }}</span>
                 </div>
                 <div class="flex justify-between items-center">
-                    <span class="text-sm text-gray-500">📚 Matières</span>
+                    <span class="text-sm text-gray-500">Matières</span>
                     <span class="font-bold text-gray-800">{{ $stats['matieres'] }}</span>
                 </div>
                 <div class="flex justify-between items-center">
-                    <span class="text-sm text-gray-500">📅 Séances actives</span>
+                    <span class="text-sm text-gray-500">Séances actives</span>
                     <span class="font-bold text-gray-800">{{ $stats['seances_actives'] }}</span>
                 </div>
                 <div class="flex justify-between items-center">
-                    <span class="text-sm text-gray-500">📩 Demandes</span>
+                    <span class="text-sm text-gray-500">Demandes</span>
                     <span class="font-bold text-gray-800">{{ $stats['demandes'] }}</span>
                 </div>
             </div>
