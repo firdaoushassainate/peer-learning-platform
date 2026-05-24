@@ -88,7 +88,7 @@
                     style="background: #fff; background-image: radial-gradient(ellipse at 0% 50%, rgba(125,20,38,0.14) 0%, transparent 55%), radial-gradient(ellipse at 100% 50%, rgba(59,130,246,0.11) 0%, transparent 50%), radial-gradient(ellipse at 50% 100%, rgba(147,51,234,0.09) 0%, transparent 55%);">
                 <div class="relative z-10">
                     <h2 class="text-lg font-semibold text-gray-800">@yield('title', 'Dashboard')</h2>
-                    <p class="text-sm text-gray-500 mt-0.5">Bonjour, <span class="font-semibold" style="color:#7d1426;">{{ Auth::user()->name }}</span> 👋 — Bienvenue sur le panneau d'administration</p>
+                    <p class="text-sm text-gray-500 mt-0.5">Bonjour, <span class="font-semibold" style="color:#7d1426;">{{ Auth::user()->name }}</span> — Bienvenue sur le panneau d'administration</p>
                 </div>
                 <span class="relative z-10 text-sm font-semibold px-4 py-1.5 rounded-full text-white" style="background:#7d1426;">
                     Admin
@@ -99,12 +99,12 @@
             <div class="px-8 pt-4">
                 @if(session('success'))
                     <div class="mb-2 px-4 py-3 rounded-lg text-white text-sm" style="background:#15803d;">
-                        ✅ {{ session('success') }}
+                        {{ session('success') }}
                     </div>
                 @endif
                 @if(session('error'))
                     <div class="mb-2 px-4 py-3 rounded-lg text-white text-sm" style="background:#b91c1c;">
-                        ❌ {{ session('error') }}
+                        {{ session('error') }}
                     </div>
                 @endif
             </div>
