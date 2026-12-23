@@ -39,7 +39,7 @@ class DemandeSeanceController extends Controller
     {
         $request->validate([
             'sujet'       => 'required|string|max:255',
-            'description' => 'required|string',
+            'description' => 'required|string|max:5000',
         ]);
 
         DemandeSeance::create([
@@ -75,7 +75,7 @@ class DemandeSeanceController extends Controller
     public function update(Request $request, DemandeSeance $demande)
     {
          $request->validate([
-            'statut_demande' => 'required|in:en_attente,acceptee,refusee',
+            'statut_demande' => 'required|string|in:en_attente,acceptee,refusee',
         ]);
 
         $demande->update(['statut_demande' => $request->statut_demande]);
@@ -88,7 +88,8 @@ class DemandeSeanceController extends Controller
      */
     public function destroy(DemandeSeance $demande)
     {
-         $demande->delete();
+        abort_unless($demande->user_id === auth()->id() && $demande->statut_demande === DemandeSeance::STATUT_EN_ATTENTE, 403);
+        $demande->delete();
         return back()->with('success', 'Demande annulée.');
     }
 }

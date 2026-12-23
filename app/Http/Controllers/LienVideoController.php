@@ -23,13 +23,13 @@ class LienVideoController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'titre'      => 'required|string|max:255',
-            'lien'       => 'required|string|max:500',
-            'matiere_id' => 'required|exists:matieres,id',
+            'lien'       => 'required|url:http,https|max:255',
+            'matiere_id' => 'required|integer|exists:matieres,id',
         ]);
 
-        LienVideo::create($request->all());
+        LienVideo::create($validated);
 
         return back()->with('success', 'Lien vidéo ajouté avec succès.');
     }

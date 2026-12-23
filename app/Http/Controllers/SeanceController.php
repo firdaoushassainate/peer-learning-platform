@@ -13,11 +13,17 @@ class SeanceController extends Controller
      */
     public function index(Request $request)
     {
+        $request->validate([
+            'matiere_id' => 'nullable|integer|exists:matieres,id',
+            'statut' => 'nullable|string|in:active,expiree,annulee',
+            'date' => 'nullable|date_format:Y-m-d',
+        ]);
+
          $seances = Seance::with(['user', 'matiere'])
             ->when($request->matiere_id, fn($q) => $q->where('matiere_id', $request->matiere_id))
             ->when($request->statut,     fn($q) => $q->where('statut', $request->statut))
             ->when($request->date,       fn($q) => $q->whereDate('date_seance', $request->date))
-            ->paginate(10);
+            ->paginate(10)->withQueryString();
 
         $matieres = Matiere::all();
 
@@ -43,14 +49,14 @@ class SeanceController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'titre'        => 'required|string|max:255',
-            'description'  => 'required|string',
-            'matiere_id'   => 'required|exists:matieres,id',
-            'date_seance'  => 'required|date|after:today',
-            'heure_seance' => 'required',
-            'duree'        => 'required|integer|min:30',
-            'lieu'         => 'required|string',
+            'description'  => 'required|string|max:5000',
+            'matiere_id'   => 'required|integer|exists:matieres,id',
+            'date_seance'  => 'required|date_format:Y-m-d|after:today',
+            'heure_seance' => 'required|date_format:H:i',
+            'duree'        => 'required|integer|min:30|max:1440',
+            'lieu'         => 'required|string|max:255',
         ]);
 
         // Verifier contrainte unique (un etudiant, une seance par matiere)
@@ -65,7 +71,7 @@ class SeanceController extends Controller
         }
 
         Seance::create([
-            ...$request->all(),
+            ...$validated,
             'user_id' => auth()->id(),
             'statut'  => 'active',
         ]);
@@ -96,7 +102,7 @@ class SeanceController extends Controller
         }
 
         $request->validate([
-            'statut' => 'required|in:active,expiree,annulee',
+            'statut' => 'required|string|in:active,expiree,annulee',
         ]);
 
         $seance->update(['statut' => $request->statut]);

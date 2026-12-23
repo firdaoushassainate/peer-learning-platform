@@ -36,7 +36,7 @@ Route::middleware(['auth'])->group(function () {
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
     Route::resource('matieres', MatiereController::class);
-    Route::resource('seances', SeanceController::class);
+    Route::resource('seances', SeanceController::class)->except('edit');
     Route::resource('demandes', DemandeSeanceController::class)->only(['index', 'update']);
     Route::resource('liens-videos', LienVideoController::class)->only(['index', 'store', 'destroy']);
 });

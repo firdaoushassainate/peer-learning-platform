@@ -43,8 +43,8 @@ Inspired by this real-world initiative, the Peer Learning Platform was designed 
 | Build tooling | Vite, npm |
 | Authentication | Laravel authentication scaffolding |
 | Data access | Eloquent ORM, relational database migrations |
-| Local database | MySQL (for the current migration scripts) |
-| Testing | PHPUnit, Laravel feature and unit test scaffolding |
+| Local database | SQLite for local use and tests |
+| Testing | PHPUnit and Laravel feature tests |
 
 ## Architecture
 
@@ -58,69 +58,67 @@ The application uses Laravel's Model–View–Controller (MVC) architecture:
 
 The core data model includes users, subjects (`matieres`), revision sessions (`seances`), help requests (`demandes`), and subject-linked video resources (`liens_videos`). A user can propose sessions and submit requests, while each session and video resource is associated with a subject.
 
+## Screenshots
+
+These views show the running application with fictional demo records.
+
+### Student dashboard
+
+![Student dashboard with upcoming sessions and subject shortcuts](docs/screenshots/student-dashboard.png)
+
+| Subject catalog | Revision sessions |
+| --- | --- |
+| ![Subjects by program and year](docs/screenshots/subjects.png) | ![Revision sessions with dates and venues](docs/screenshots/revision-sessions.png) |
+
+### Help requests
+
+![Student help requests and review status](docs/screenshots/help-requests.png)
+
+### Administrator dashboard
+
+![Administrator dashboard with activity counts and moderation links](docs/screenshots/administrator-dashboard.png)
+
 ## Getting started
 
 ### Prerequisites
 
-- PHP 8.2 or newer, with the required Laravel PHP extensions and MySQL PDO driver
-- Composer
-- Node.js 20.19+ (20.x) or 22.12+ and npm, compatible with the locked Vite version
-- A local MySQL server
+Use PHP 8.2 or newer with Laravel's required extensions and PDO SQLite, Composer 2, Node.js 22.12+ and npm. The local setup was checked with PHP 8.2.12 and Node.js 24.17.0.
 
 ### Local installation
 
-Clone the repository and install the dependencies:
+Start in the project root with a fresh checkout. Keep an existing private environment file if you already have one.
 
 ```bash
-git clone https://github.com/firdaoushassainate/peer-learning-platform.git
-cd peer-learning-platform
 composer install
 npm ci
-```
-
-Create a local environment file and generate an application key:
-
-```bash
-cp .env.example .env
+npm run build -- --configLoader native
+php -r "file_exists('.env') || copy('.env.example', '.env');"
 php artisan key:generate
+php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
+php artisan migrate
 ```
 
-Create a new, empty MySQL database locally. Configure the database connection in your private `.env` file to match your local MySQL instance. For example:
+The example configuration uses SQLite and Laravel's default database path. Leave DB_DATABASE unset. Fresh SQLite databases use the final program list at creation time. The two later MySQL column changes are skipped on SQLite. The MySQL path has not been verified.
 
-```dotenv
-APP_NAME="Peer Learning Platform"
-APP_ENV=local
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=peer_learning
-DB_USERNAME=your_local_username
-DB_PASSWORD=your_local_password
-```
+### Optional demo
 
-Use your own local credentials and never commit the resulting environment file or database contents.
-
-Apply the migrations and build the frontend assets:
+Before registering users, set DEMO_STUDENT_PASSWORD and DEMO_ADMIN_PASSWORD in your private .env to distinct, randomly generated values of 16–64 ASCII characters. Keep APP_ENV set to local. Run the following once on an empty migrated database.
 
 ```bash
-php artisan migrate
-npm run build
-php artisan serve
+php artisan config:clear
+php artisan db:seed
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000) to access the application. Register a new student using fictitious demonstration details. Administrative access and demo records should be configured locally using dedicated test accounts, not shared credentials.
+Sign in as `student@example.test` or `admin@example.test` using the corresponding local value. The seeder creates six students, one administrator, six subjects, six sessions and five requests. It refuses to overwrite existing users or subjects.
 
-> The current subject migrations use MySQL-specific SQL. Use a clean MySQL database rather than an existing SQLite file. The setup steps have been prepared from the repository configuration and still require an end-to-end local verification.
-
-### Testing
-
-The repository contains PHPUnit-based feature and unit test scaffolding. Tests can be run using:
+### Run and test
 
 ```bash
 php artisan test
+php artisan serve
 ```
 
-The test configuration currently uses SQLite in memory, which needs reconciliation with the MySQL-specific migrations. A complete passing test suite has not yet been verified.
+Open [the sign-in page](http://127.0.0.1:8000/login). The tests use an in-memory SQLite database. Build the frontend first so the Blade views can load Vite's manifest.
 
 ## Project structure
 
@@ -144,7 +142,7 @@ tests/                # Feature and unit tests
 
 ## Development status
 
-This is a collaborative web development prototype focused on peer-to-peer academic support. Further work includes improving automated test coverage, validating authorization across all user workflows, and polishing the local demonstration setup.
+This is a collaborative web development prototype focused on peer-to-peer academic support. Further work includes broader browser testing and verification on MySQL.
 
 ## Authors
 

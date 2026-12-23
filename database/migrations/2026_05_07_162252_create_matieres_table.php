@@ -3,6 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
@@ -15,7 +16,9 @@ return new class extends Migration
             $table->id();
             $table->string('nom_matiere');
             $table->text('description');
-            $table->enum('filiere', ['tron_commun','filiere_nom']);
+            $table->enum('filiere', DB::getDriverName() === 'sqlite'
+                ? ['tronc_commun','2IA','2SCL','BI&A','CSCMC','D2S','GD','GL','IDF','SSE']
+                : ['tron_commun','filiere_nom']);
             $table->string('annee');
             $table->timestamps();
         });
